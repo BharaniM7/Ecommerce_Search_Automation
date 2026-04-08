@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaGear - Premium Electronics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4F46E5; /* Indigo */
+            --primary-hover: #4338CA;
+            --secondary-color: #111827; /* Dark grayish blue */
+            --bg-color: #F3F4F6;
+            --card-bg: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --border-color: #E5E7EB;
+            --success-color: #10B981;
+            --danger-color: #EF4444;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--card-bg);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        .search-container {
+            flex: 1;
+            max-width: 600px;
+            display: flex;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            padding-right: 3rem;
+            border: 2px solid var(--border-color);
+            border-radius: 9999px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background-color: #F9FAFB;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: var(--card-bg);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 0.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .search-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-action-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-action-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--danger-color);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            height: 18px;
+            min-width: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #1e293b 100%);
+            color: white;
+            padding: 4rem 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+            text-align: left;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            max-width: 600px;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #D1D5DB;
+            max-width: 500px;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.4);
+            font-size: 1.1rem;
+        }
+
+        .hero-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.6);
+        }
+
+        /* Filter Categories */
+        .filters {
+            max-width: 1280px;
+            margin: 0 auto 3rem;
+            padding: 0 2rem;
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+        .filters::-webkit-scrollbar {
+            display: none; /* Chrome/Safari */
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.7rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.3);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+            border-color: rgba(79, 70, 229, 0.3);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(4px);
+            padding: 0.4rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-image-container {
+            position: relative;
+            padding-top: 100%; /* 1:1 Aspect Ratio */
+            background: #FAFAFA;
+            overflow: hidden;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 2.5rem;
+            transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.12);
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 1rem;
+            transition: var(--transition);
+            opacity: 0;
+            background: linear-gradient(to top, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+            z-index: 5;
+        }
+
+        .product-card:hover .product-actions {
+            bottom: 0px;
+            opacity: 1;
+        }
+
+        .action-btn {
+            background: white;
+            border: 1px solid var(--border-color);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            font-size: 1.1rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            flex-grow: 1;
+            transition: color 0.3s ease;
+        }
+        
+        .product-card:hover .product-name {
+            color: var(--primary-color);
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+            color: #F59E0B; /* Amber */
+        }
+
+        .rating-count {
+            color: var(--text-muted);
+            margin-left: 0.4rem;
+            font-size: 0.85rem;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 1.2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .add-to-cart-sm {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+
+        .add-to-cart-sm:hover {
+            background: var(--primary-hover);
+            transform: scale(1.1);
+            box-shadow: 0 6px 14px rgba(79, 70, 229, 0.4);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 5rem 2rem;
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            border: 2px dashed var(--border-color);
+            display: none;
+        }
+
+        .no-results i {
+            font-size: 3.5rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .no-results-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.8rem;
+        }
+
+        .no-results-desc {
+            color: #9CA3AF;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-desc {
+            color: #9CA3AF;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.8rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: #9CA3AF;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 8px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            color: #9CA3AF;
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .search-container {
+                display: none; /* Hide on mobile, show search icon instead */
+            }
+            .nav-action-btn [class*="magnifying-glass"] {
+                display: block !important;
+            }
+            .filters {
+                padding-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-bolt" style="color: var(--primary-color)"></i> <span style="color: var(--text-main);">Nova</span>Gear
+            </a>
+            
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search laptops, phones, watches...">
+                <button id="searchButton" class="search-btn" aria-label="Search">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <div class="nav-actions">
+                <button class="nav-action-btn" title="Search (Mobile)">
+                    <i class="fa-solid fa-magnifying-glass" style="display: none;"></i>
+                </button>
+                <button class="nav-action-btn" title="User Profile">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                <button class="nav-action-btn" title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <button class="nav-action-btn" title="Cart">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge">3</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">New Collection 2026</div>
+            <h1 class="hero-title">Next-Gen Tech, <br>Delivered Today.</h1>
+            <p class="hero-desc">Experience the future with our curated selection of premium electronics. From cutting-edge smartphones to powerful workstations, find exactly what you need.</p>
+            <a href="#products" class="hero-btn">Shop Now <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></a>
+        </div>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="filters" id="categoryFilters">
+        <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-border-all"></i> All Products</button>
+        <button class="filter-btn" data-filter="iphone"><i class="fa-brands fa-apple"></i> Apple</button>
+        <button class="filter-btn" data-filter="samsung"><i class="fa-solid fa-mobile-screen"></i> Samsung</button>
+        <button class="filter-btn" data-filter="laptop"><i class="fa-solid fa-laptop"></i> Laptops</button>
+        <button class="filter-btn" data-filter="headphones"><i class="fa-solid fa-headphones"></i> Audio</button>
+        <button class="filter-btn" data-filter="watch"><i class="fa-regular fa-clock"></i> Wearables</button>
+        <button class="filter-btn" data-filter="tablet"><i class="fa-solid fa-tablet-screen-button"></i> Tablets</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-container" id="products">
+        <div class="section-header">
+            <h2 class="section-title">Trending Now</h2>
+            <div style="color: var(--text-muted); font-size: 1rem; font-weight: 500;" id="resultCount">Showing results</div>
+        </div>
+
+        <div class="products-grid" id="productList">
+            <!-- Products injected by JS -->
+        </div>
+
+        <div class="no-results" id="noResults">
+            <i class="fa-solid fa-box-open"></i>
+            <h3 class="no-results-title">No products found</h3>
+            <p class="no-results-desc">We couldn't find anything matching your search. Try different keywords or browse categories.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo" style="color: white;">
+                    <i class="fa-solid fa-bolt" style="color: var(--primary-color)"></i> NovaGear
+                </a>
+                <p class="footer-desc">Your ultimate destination for premium electronics and cutting-edge tech. Built for enthusiasts, offering the best prices and unparalleled service.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+                    <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div>
+                <h4 class="footer-title">Shop Departments</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Smartphones</a></li>
+                    <li><a href="#">Laptops & Computers</a></li>
+                    <li><a href="#">Audio & Headphones</a></li>
+                    <li><a href="#">Wearable Tech</a></li>
+                    <li><a href="#">New Arrivals</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Customer Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Track Your Order</a></li>
+                    <li><a href="#">Returns & Refunds</a></li>
+                    <li><a href="#">Shipping Information</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Company Info</h4>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers at NovaGear</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Affiliate Program</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NovaGear. All rights reserved.</p>
+            <div style="display: flex; gap: 1.5rem; color: #9CA3AF; font-size: 1.8rem;">
+                <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+                <i class="fa-brands fa-cc-paypal" title="PayPal"></i>
+                <i class="fa-brands fa-cc-apple-pay" title="Apple Pay"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            // iphones
+            { name: 'iPhone 15 Pro Max', price: '$1199', image: 'images/iphone.png', category: 'iphone', rating: 4.9, reviews: 1245 },
+            { name: 'iPhone 15 Pro', price: '$999', image: 'images/iphone.png', category: 'iphone', rating: 4.8, reviews: 890 },
+            { name: 'iPhone 15 Plus', price: '$899', image: 'images/iphone.png', category: 'iphone', rating: 4.7, reviews: 450 },
+            { name: 'iPhone 15', price: '$799', image: 'images/iphone.png', category: 'iphone', rating: 4.7, reviews: 630 },
+            { name: 'iPhone 14 Pro Max', price: '$1099', image: 'images/iphone.png', category: 'iphone', rating: 4.8, reviews: 2100 },
+            { name: 'iPhone 14 Pro', price: '$899', image: 'images/iphone.png', category: 'iphone', rating: 4.8, reviews: 1800 },
+            { name: 'iPhone 14', price: '$699', image: 'images/iphone.png', category: 'iphone', rating: 4.6, reviews: 1540 },
+            { name: 'iPhone 13', price: '$599', image: 'images/iphone.png', category: 'iphone', rating: 4.7, reviews: 3200 },
+            { name: 'iPhone 12', price: '$499', image: 'images/iphone.png', category: 'iphone', rating: 4.5, reviews: 4100 },
+            { name: 'iPhone SE (3rd Gen)', price: '$429', image: 'images/iphone.png', category: 'iphone', rating: 4.4, reviews: 890 },
+
+            // samsungs
+            { name: 'Samsung Galaxy S24 Ultra', price: '$1299', image: 'images/samsung.png', category: 'samsung', rating: 4.9, reviews: 950 },
+            { name: 'Samsung Galaxy S24+', price: '$999', image: 'images/samsung.png', category: 'samsung', rating: 4.8, reviews: 540 },
+            { name: 'Samsung Galaxy S24', price: '$799', image: 'images/samsung.png', category: 'samsung', rating: 4.7, reviews: 620 },
+            { name: 'Samsung Galaxy Z Fold 5', price: '$1799', image: 'images/samsung.png', category: 'samsung', rating: 4.6, reviews: 340 },
+            { name: 'Samsung Galaxy Z Flip 5', price: '$999', image: 'images/samsung.png', category: 'samsung', rating: 4.7, reviews: 820 },
+            { name: 'Samsung Galaxy S23 Ultra', price: '$1199', image: 'images/samsung.png', category: 'samsung', rating: 4.9, reviews: 1800 },
+            { name: 'Samsung Galaxy S23 FE', price: '$599', image: 'images/samsung.png', category: 'samsung', rating: 4.5, reviews: 450 },
+            { name: 'Samsung Galaxy A54 5G', price: '$449', image: 'images/samsung.png', category: 'samsung', rating: 4.4, reviews: 1200 },
+            { name: 'Samsung Galaxy A34', price: '$349', image: 'images/samsung.png', category: 'samsung', rating: 4.3, reviews: 890 },
+            { name: 'Samsung Galaxy M14', price: '$249', image: 'images/samsung.png', category: 'samsung', rating: 4.2, reviews: 560 },
+
+            // laptops
+            { name: 'MacBook Pro 16" M3 Max', price: '$3499', image: 'images/laptop.png', category: 'laptop', rating: 5.0, reviews: 310 },
+            { name: 'MacBook Air 15" M2', price: '$1299', image: 'images/laptop.png', category: 'laptop', rating: 4.9, reviews: 1250 },
+            { name: 'Dell XPS 15 OLED', price: '$1899', image: 'images/laptop.png', category: 'laptop', rating: 4.7, reviews: 840 },
+            { name: 'Lenovo ThinkPad X1 Carbon', price: '$1699', image: 'images/laptop.png', category: 'laptop', rating: 4.8, reviews: 620 },
+            { name: 'HP Spectre x360 14', price: '$1399', image: 'images/laptop.png', category: 'laptop', rating: 4.6, reviews: 480 },
+            { name: 'Asus ROG Zephyrus G14', price: '$1599', image: 'images/laptop.png', category: 'laptop', rating: 4.8, reviews: 930 },
+            { name: 'Razer Blade 15 Advanced', price: '$2299', image: 'images/laptop.png', category: 'laptop', rating: 4.5, reviews: 290 },
+            { name: 'Acer Swift 3 OLED', price: '$899', image: 'images/laptop.png', category: 'laptop', rating: 4.4, reviews: 510 },
+            { name: 'Microsoft Surface Laptop 5', price: '$1299', image: 'images/laptop.png', category: 'laptop', rating: 4.5, reviews: 420 },
+            { name: 'LG Gram 17', price: '$1499', image: 'images/laptop.png', category: 'laptop', rating: 4.6, reviews: 380 },
+
+            // headphones
+            { name: 'Sony WH-1000XM5', price: '$398', image: 'images/headphones.png', category: 'headphones', rating: 4.8, reviews: 3100 },
+            { name: 'Bose QuietComfort Ultra', price: '$429', image: 'images/headphones.png', category: 'headphones', rating: 4.7, reviews: 890 },
+            { name: 'Apple AirPods Max', price: '$549', image: 'images/headphones.png', category: 'headphones', rating: 4.6, reviews: 2400 },
+            { name: 'Sennheiser Momentum 4', price: '$349', image: 'images/headphones.png', category: 'headphones', rating: 4.5, reviews: 670 },
+            { name: 'Beats Studio Pro', price: '$349', image: 'images/headphones.png', category: 'headphones', rating: 4.3, reviews: 1200 },
+            { name: 'Sony WH-1000XM4', price: '$298', image: 'images/headphones.png', category: 'headphones', rating: 4.9, reviews: 8400 },
+            { name: 'Bose QuietComfort 45', price: '$329', image: 'images/headphones.png', category: 'headphones', rating: 4.6, reviews: 4100 },
+            { name: 'JBL Tour One M2', price: '$299', image: 'images/headphones.png', category: 'headphones', rating: 4.4, reviews: 520 },
+            { name: 'Bowers & Wilkins Px7 S2', price: '$399', image: 'images/headphones.png', category: 'headphones', rating: 4.6, reviews: 310 },
+            { name: 'Skullcandy Crusher ANC 2', price: '$229', image: 'images/headphones.png', category: 'headphones', rating: 4.5, reviews: 890 },
+
+            // watches
+            { name: 'Apple Watch Series 9', price: '$399', image: 'images/watch.png', category: 'watch', rating: 4.8, reviews: 1540 },
+            { name: 'Apple Watch Ultra 2', price: '$799', image: 'images/watch.png', category: 'watch', rating: 4.9, reviews: 820 },
+            { name: 'Apple Watch SE (2nd Gen)', price: '$249', image: 'images/watch.png', category: 'watch', rating: 4.7, reviews: 2100 },
+            { name: 'Samsung Galaxy Watch 6 Classic', price: '$399', image: 'images/watch.png', category: 'watch', rating: 4.6, reviews: 950 },
+            { name: 'Samsung Galaxy Watch 6', price: '$299', image: 'images/watch.png', category: 'watch', rating: 4.5, reviews: 1100 },
+            { name: 'Garmin Fenix 7 Pro', price: '$799', image: 'images/watch.png', category: 'watch', rating: 4.8, reviews: 640 },
+            { name: 'Fitbit Versa 4', price: '$199', image: 'images/watch.png', category: 'watch', rating: 4.3, reviews: 3200 },
+            { name: 'Google Pixel Watch 2', price: '$349', image: 'images/watch.png', category: 'watch', rating: 4.4, reviews: 580 },
+            { name: 'Amazfit GTR 4', price: '$199', image: 'images/watch.png', category: 'watch', rating: 4.5, reviews: 890 },
+            { name: 'Fossil Gen 6 Smartwatch', price: '$299', image: 'images/watch.png', category: 'watch', rating: 4.2, reviews: 670 },
+
+            // tablets
+            { name: 'iPad Pro 12.9" (M2)', price: '$1099', image: 'images/tablet.png', category: 'tablet', rating: 4.9, reviews: 1800 },
+            { name: 'iPad Air (5th Gen)', price: '$599', image: 'images/tablet.png', category: 'tablet', rating: 4.8, reviews: 3200 },
+            { name: 'iPad (10th Gen)', price: '$449', image: 'images/tablet.png', category: 'tablet', rating: 4.6, reviews: 2100 },
+            { name: 'iPad mini (6th Gen)', price: '$499', image: 'images/tablet.png', category: 'tablet', rating: 4.7, reviews: 1500 },
+            { name: 'Samsung Galaxy Tab S9 Ultra', price: '$1199', image: 'images/tablet.png', category: 'tablet', rating: 4.8, reviews: 420 },
+            { name: 'Samsung Galaxy Tab S9+', price: '$999', image: 'images/tablet.png', category: 'tablet', rating: 4.7, reviews: 380 },
+            { name: 'Samsung Galaxy Tab S9', price: '$799', image: 'images/tablet.png', category: 'tablet', rating: 4.6, reviews: 590 },
+            { name: 'Lenovo Tab P12 Pro', price: '$699', image: 'images/tablet.png', category: 'tablet', rating: 4.5, reviews: 210 },
+            { name: 'Microsoft Surface Pro 9', price: '$999', image: 'images/tablet.png', category: 'tablet', rating: 4.4, reviews: 640 },
+            { name: 'OnePlus Pad', price: '$479', image: 'images/tablet.png', category: 'tablet', rating: 4.6, reviews: 310 }
+        ];
+
+        const productList = document.getElementById('productList');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const noResults = document.getElementById('noResults');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const resultCount = document.getElementById('resultCount');
+
+        let currentFilter = 'all';
+        let currentSearchQuery = '';
+
+        function renderStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            let starsHtml = '';
+            
+            for (let i = 0; i < 5; i++) {
+                if (i < fullStars) {
+                    starsHtml += '<i class="fa-solid fa-star"></i>';
+                } else if (i === fullStars && hasHalfStar) {
+                    starsHtml += '<i class="fa-solid fa-star-half-stroke"></i>';
+                } else {
+                    starsHtml += '<i class="fa-regular fa-star"></i>';
+                }
+            }
+            return starsHtml;
+        }
+
+        function createProductCard(product) {
+            // Determine if we should show a badge (e.g. for high end items)
+            let badgeHtml = '';
+            const priceNum = parseInt(product.price.replace('$', '').replace(',', ''));
+            if (priceNum > 2000) {
+                badgeHtml = '<div class="product-badge">Premium Pick</div>';
+            } else if (product.rating >= 4.8 && product.reviews > 1500) {
+                badgeHtml = '<div class="product-badge" style="color: #F59E0B;">Best Seller</div>';
+            } else if (product.name.includes('New') || product.name.includes('15') || product.name.includes('S24')) {
+                 badgeHtml = '<div class="product-badge" style="color: var(--success-color);">New Arrival</div>';
+            }
+
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                ${badgeHtml}
+                <div class="product-image-container">
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    <div class="product-actions">
+                        <button class="action-btn" title="Add to Wishlist"><i class="fa-regular fa-heart"></i></button>
+                        <button class="action-btn" title="Quick View"><i class="fa-regular fa-eye"></i></button>
+                    </div>
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${product.category}</div>
+                    <div class="product-name" title="${product.name}">${product.name}</div>
+                    <div class="product-rating">
+                        ${renderStars(product.rating)}
+                        <span class="rating-count">(${product.reviews})</span>
+                    </div>
+                    <div class="product-footer">
+                        <div class="product-price">${product.price}</div>
+                        <button class="add-to-cart-sm" aria-label="Add to cart"><i class="fa-solid fa-cart-plus"></i></button>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderProducts(items) {
+            productList.innerHTML = '';
+            resultCount.textContent = `Showing ${items.length} product${items.length !== 1 ? 's' : ''}`;
+            
+            if (items.length === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+                items.forEach(product => {
+                    productList.appendChild(createProductCard(product));
+                });
+            }
+        }
+
+        function filterAndSearchProducts() {
+            let filtered = products;
+
+            // Apply category filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentFilter);
+            }
+
+            // Apply search filter
+            if (currentSearchQuery) {
+                const q = currentSearchQuery.toLowerCase();
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(q) || 
+                    p.category.toLowerCase().includes(q)
+                );
+            }
+
+            renderProducts(filtered);
+        }
+
+        // Search event listeners
+        searchButton.addEventListener('click', () => {
+            currentSearchQuery = searchInput.value.trim();
+            filterAndSearchProducts();
+        });
+        
+        searchInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                currentSearchQuery = searchInput.value.trim();
+                filterAndSearchProducts();
+            }
+        });
+
+        // Live search 
+        searchInput.addEventListener('input', function() {
+            currentSearchQuery = searchInput.value.trim();
+            filterAndSearchProducts();
+        });
+
+        // Category filter event listeners
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active class
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                // Scroll to products if on mobile or further down
+                const productsSection = document.getElementById('products');
+                const productsTop = productsSection.getBoundingClientRect().top + window.scrollY - 100;
+                if (window.scrollY > productsTop) {
+                    window.scrollTo({ top: productsTop, behavior: 'smooth' });
+                }
+
+                currentFilter = btn.getAttribute('data-filter');
+                filterAndSearchProducts();
+            });
+        });
+
+        // Initial render
+        // Sort by trending/rating initially for a better first look
+        const initialProducts = [...products].sort((a, b) => b.rating - a.rating);
+        renderProducts(initialProducts);
+    </script>
+</body>
+</html>

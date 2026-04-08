@@ -1,0 +1,12 @@
+Ecommerce Test Execution Report
+==============================
+Product: iphone | Status: PASS
+Product: samsung | Status: PASS
+Product: camera | Status: FAIL
+Product: laptop | Status: PASS
+Product: headphones | Status: PASS
+Product: watch | Status: PASS
+Product: tablet | Status: PASS
+Product: drone | Status: FAIL
+Product: monitor | Status: FAIL
+Product: keyboard | Status: FAIL
